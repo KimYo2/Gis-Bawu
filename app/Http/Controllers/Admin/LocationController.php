@@ -43,7 +43,7 @@ class LocationController extends Controller
         if ($image = $request->file('image')) {
             $destinationPath = 'images/locations/';
             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
-            $image->storeAs('public/' . $destinationPath, $profileImage);
+            $image->storeAs($destinationPath, $profileImage, 'public');
             $input['image'] = $destinationPath . $profileImage;
         }
 
@@ -71,6 +71,9 @@ class LocationController extends Controller
             'category_id' => 'required',
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
+            'description' => 'nullable',
+            'address' => 'nullable',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $input = $request->all();
@@ -78,7 +81,7 @@ class LocationController extends Controller
         if ($image = $request->file('image')) {
             $destinationPath = 'images/locations/';
             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
-            $image->storeAs('public/' . $destinationPath, $profileImage);
+            $image->storeAs($destinationPath, $profileImage, 'public');
             $input['image'] = $destinationPath . $profileImage;
         } else {
             unset($input['image']);
